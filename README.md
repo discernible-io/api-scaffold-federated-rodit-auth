@@ -110,7 +110,7 @@ api-docs/swagger.json      # federated peer OpenAPI contract
 
 | Document | Summary |
 | --- | --- |
-| [`TODO.md`](TODO.md) | Open work for this scaffold (CI/CD, config layout, docs sync) |
+| [`TODO-tiara-paper-theft.md`](TODO-tiara-paper-theft.md) | Open work for this scaffold (CI/CD, config layout, docs sync) |
 | [`api-docs/swagger.json`](api-docs/swagger.json) | OpenAPI 3.0 — federation model + auth contract |
 | [`docs/documentation-standard.md`](docs/documentation-standard.md) | How docs are written, indexed, and cross-referenced |
 | [`docs/configuration-standard.md`](docs/configuration-standard.md) | Config sources and secrets |
@@ -124,7 +124,7 @@ api-docs/swagger.json      # federated peer OpenAPI contract
 
 ## Standards compliance
 
-Authoritative rules are [discernible-io/docs](https://github.com/discernible-io/docs) `main` at `1c6ed12322f651728bc32235f003882f3770d9b8`. This repo is a peer template, so it is not scored as a live API. Files under [`docs/`](docs/) are a non-authoritative copy. Open gaps live in [`TODO.md`](TODO.md).
+Authoritative rules are [discernible-io/docs](https://github.com/discernible-io/docs) `main` at `1c6ed12322f651728bc32235f003882f3770d9b8`. This repo is a peer template, so it is not scored as a live API. Files under [`docs/`](docs/) are a non-authoritative copy. Open gaps live in [`TODO-tiara-paper-theft.md`](TODO-tiara-paper-theft.md).
 
 | Area | Status | Evidence |
 | --- | --- | --- |
