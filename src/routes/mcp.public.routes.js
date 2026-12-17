@@ -49,9 +49,9 @@ Connect to \`/mcp\` with an MCP client: \`initialize\` first, keep \`Mcp-Session
 
 | Step | Endpoint | Notes |
 | --- | --- | --- |
-| 1 | \`GET /api/login/timestamp\` | Returns \`timestamp\` + \`timestamp_iso\` from the same moment |
-| 2 | Sign locally | UTF-8 bytes of \`accountid + timestamp_iso\` or \`roditid + timestamp_iso\` (no separator) |
-| 3 | \`POST /api/login\` | Send exactly one of \`timestamp\` or \`timestamp_iso\`; \`base64url_signature\` |
+| 1 | \`GET /api/login/timestamp\` | Returns \`timestamp\` + \`timestamp_iso\` + single-use \`nonce\` |
+| 2 | Sign locally | UTF-8 bytes of \`accountid + timestamp_iso + nonce\` or \`roditid + timestamp_iso + nonce\` (no separators; \`nonce\` mandatory since rodit-auth-be 11.0.0) |
+| 3 | \`POST /api/login\` | Send exactly one of \`timestamp\` or \`timestamp_iso\`; \`base64url_signature\`; the challenge \`nonce\` (no-nonce → 400 LOGIN_NONCE_REQUIRED) |
 | 4 | Protected calls | \`Authorization: Bearer <jwt_token>\` on REST |
 
 ## Critical rules
@@ -89,7 +89,7 @@ const AGENT_LOGIN_GUIDE = {
   flow: [
     "Set apiEndpoint to this peer (https://peer.example.com)",
     "GET /api/login/timestamp",
-    "Sign UTF-8 (accountid or roditid) + timestamp_iso with Ed25519 → base64url",
+    "Sign UTF-8 (accountid or roditid) + timestamp_iso + nonce with Ed25519 → base64url",
     "POST /api/login with exactly one timestamp field and base64url_signature",
     "Use Authorization: Bearer jwt_token on protected REST routes (e.g. /api/cruda/*)"
   ],
